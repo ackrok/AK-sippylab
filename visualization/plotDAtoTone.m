@@ -10,7 +10,9 @@ clr = {'g','b','r','m'};
 lbl = {'hit','miss','FA','CR'};
 
 % b = 1; % PFC DA
-b = 2; % DMS DA
+% b = 2; % DMS DA
+b = menu('Select signal:',comb(1).FPnames);
+
 for a = 1:length(comb)
     beh = comb(a).beh;
     fp  = comb(a).FP{b}; fpLbl = comb(a).FPnames{b};
@@ -32,7 +34,7 @@ for a = 1:length(comb)
 
     sp(a) = subplot(spM, spN, a); hold on; axis square
     for ii = 1:length(ev)
-        [sta, time] = getSTA(fp, ev{ii}, Fs, [-1 2]);
+        [sta, time] = getSTA(fp, ev{ii}, Fs, [-1 4]);
         base = getSTA(fp, ev{ii}, Fs, [-2 -1]);
         sta = sta - mean(base, 1, 'omitnan');
         shadederrbar(time, mean(sta, 2, 'omitnan'), SEM(sta, 2), clr{ii});

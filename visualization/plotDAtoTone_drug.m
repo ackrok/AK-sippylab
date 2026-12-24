@@ -5,8 +5,9 @@
 % Analysis: tone-evoked and lick-evoked DA signal
 
 %% VARIABLES
-% b = 1; % PFC DA
-b = 2; % DMS DA
+% b = 1; % signal G0
+% b = 2; % signal G1
+b = menu('Select signal:',comb(1).FPnames);
 
 injWin = [0 14; 15 30; 45 60]; injWin = injWin*60; % injection window, in seconds
 
